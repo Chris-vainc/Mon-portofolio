@@ -1,0 +1,1101 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio Premium</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#050505;
+      --card:#0f0f12;
+      --border:rgba(255,255,255,0.08);
+      --text:#f5f5f5;
+      --muted:#9e9ea7;
+      --accent:#6c63ff;
+      --accent2:#00d4ff;
+      --glass:rgba(255,255,255,0.05);
+      --shadow:0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      cursor:none;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(108,99,255,.15), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(0,212,255,.12), transparent 30%);
+      z-index:-2;
+    }
+
+    .noise{
+      position:fixed;
+      inset:0;
+      background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+      opacity:.04;
+      z-index:-1;
+      pointer-events:none;
+    }
+
+    /* Custom Cursor */
+
+    .cursor{
+      width:18px;
+      height:18px;
+      border:2px solid var(--accent2);
+      border-radius:50%;
+      position:fixed;
+      transform:translate(-50%,-50%);
+      pointer-events:none;
+      z-index:9999;
+      transition:transform .15s ease;
+      mix-blend-mode:difference;
+    }
+
+    /* Loader */
+
+    .loader{
+      position:fixed;
+      inset:0;
+      background:#000;
+      z-index:99999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .loader h1{
+      font-size:2rem;
+      letter-spacing:8px;
+    }
+
+    .loader-bar{
+      width:220px;
+      height:4px;
+      background:#222;
+      overflow:hidden;
+      border-radius:20px;
+    }
+
+    .loader-bar span{
+      display:block;
+      width:0%;
+      height:100%;
+      background:linear-gradient(to right,var(--accent),var(--accent2));
+      animation:load 2s ease forwards;
+    }
+
+    @keyframes load{
+      to{
+        width:100%;
+      }
+    }
+
+    section{
+      padding:120px 8%;
+      position:relative;
+    }
+
+    .section-title{
+      font-size:3rem;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .section-subtitle{
+      color:var(--muted);
+      max-width:700px;
+      line-height:1.8;
+      margin-bottom:60px;
+    }
+
+    /* Navbar */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      backdrop-filter:blur(20px);
+      background:rgba(5,5,5,.4);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .logo{
+      font-size:1.3rem;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    .logo span{
+      color:var(--accent2);
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:var(--text);
+      transition:.3s;
+      font-size:.95rem;
+    }
+
+    nav ul li a:hover{
+      color:var(--accent2);
+    }
+
+    /* Hero */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:80px;
+      position:relative;
+    }
+
+    .hero-content{
+      flex:1;
+    }
+
+    .hero-tag{
+      display:inline-block;
+      padding:10px 18px;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:50px;
+      margin-bottom:25px;
+      background:var(--glass);
+      backdrop-filter:blur(20px);
+      color:var(--accent2);
+      font-size:.9rem;
+    }
+
+    .hero h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:900;
+    }
+
+    .hero h1 span{
+      background:linear-gradient(to right,var(--accent2),var(--accent));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      line-height:1.8;
+      max-width:650px;
+      margin-bottom:40px;
+      font-size:1.05rem;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 30px;
+      border:none;
+      border-radius:14px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.4s;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(to right,var(--accent),var(--accent2));
+      color:white;
+      box-shadow:0 0 30px rgba(108,99,255,.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .btn-secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,.1);
+      color:white;
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,.05);
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      position:relative;
+    }
+
+    .avatar{
+      width:420px;
+      height:520px;
+      border-radius:30px;
+      overflow:hidden;
+      position:relative;
+      background:linear-gradient(145deg,#111,#1d1d1d);
+      border:1px solid rgba(255,255,255,.08);
+      transform-style:preserve-3d;
+      transition:transform .3s ease;
+      box-shadow:var(--shadow);
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .glow{
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:var(--accent);
+      filter:blur(140px);
+      opacity:.25;
+      z-index:-1;
+    }
+
+    /* Cards */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:var(--glass);
+      border:1px solid var(--border);
+      padding:30px;
+      border-radius:24px;
+      backdrop-filter:blur(20px);
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(255,255,255,.06),transparent);
+      opacity:0;
+      transition:.4s;
+    }
+
+    .card:hover::before{
+      opacity:1;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:rgba(108,99,255,.35);
+    }
+
+    .card i{
+      color:var(--accent2);
+      margin-bottom:20px;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:1.3rem;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    /* Skills */
+
+    .skill{
+      margin-bottom:30px;
+    }
+
+    .skill-top{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:10px;
+    }
+
+    .progress{
+      height:10px;
+      background:#171717;
+      border-radius:50px;
+      overflow:hidden;
+    }
+
+    .progress span{
+      display:block;
+      height:100%;
+      width:0;
+      border-radius:50px;
+      background:linear-gradient(to right,var(--accent),var(--accent2));
+    }
+
+    /* Projects */
+
+    .filter-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-bottom:40px;
+    }
+
+    .filter-btn{
+      padding:12px 20px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:50px;
+      color:white;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover{
+      background:linear-gradient(to right,var(--accent),var(--accent2));
+      border:none;
+    }
+
+    .project-card{
+      overflow:hidden;
+      padding:0;
+    }
+
+    .project-image{
+      height:230px;
+      overflow:hidden;
+    }
+
+    .project-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.6s;
+    }
+
+    .project-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-category{
+      color:var(--accent2);
+      font-size:.85rem;
+      margin-bottom:10px;
+    }
+
+    .project-buttons{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    /* Testimonials */
+
+    .testimonial-wrapper{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .testimonial{
+      padding:30px;
+      border-radius:24px;
+      background:var(--glass);
+      border:1px solid var(--border);
+    }
+
+    .testimonial-top{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:20px;
+    }
+
+    .testimonial img{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .stars{
+      color:gold;
+      margin-top:5px;
+    }
+
+    /* Contact */
+
+    .contact-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+    }
+
+    .contact-form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      background:#0f0f12;
+      border:1px solid rgba(255,255,255,.08);
+      padding:18px;
+      border-radius:16px;
+      color:white;
+      resize:none;
+      outline:none;
+    }
+
+    .socials{
+      display:flex;
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .social{
+      width:55px;
+      height:55px;
+      border-radius:16px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:.4s;
+    }
+
+    .social:hover{
+      transform:translateY(-6px);
+      background:linear-gradient(to right,var(--accent),var(--accent2));
+    }
+
+    /* Footer */
+
+    footer{
+      padding:40px 8%;
+      border-top:1px solid rgba(255,255,255,.06);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+      color:var(--muted);
+    }
+
+    /* Responsive */
+
+    @media(max-width:980px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:140px;
+      }
+
+      .hero-btns{
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:3.5rem;
+      }
+
+      .avatar{
+        width:320px;
+        height:420px;
+      }
+
+      .contact-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      nav ul{
+        display:none;
+      }
+    }
+
+    @media(max-width:600px){
+
+      section{
+        padding:100px 6%;
+      }
+
+      .hero h1{
+        font-size:2.6rem;
+      }
+
+      .section-title{
+        font-size:2.2rem;
+      }
+
+      .avatar{
+        width:100%;
+        height:380px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="noise"></div>
+  <div class="cursor"></div>
+
+  <!-- Loader -->
+
+  <div class="loader">
+    <h1>PORTFOLIO</h1>
+    <div class="loader-bar">
+      <span></span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+
+  <nav>
+    <div class="logo">KALI<span>.</span></div>
+
+    <ul>
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#skills">Compétences</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        ✦ Développeur • Designer • Créatif Digital
+      </div>
+
+      <h1>
+        Je crée des expériences <span>digitales premium</span>
+      </h1>
+
+      <p>
+        Développeur frontend & UI designer spécialisé dans les interfaces modernes,
+        immersives et performantes. Je transforme les idées en expériences visuelles
+        mémorables.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">
+          Voir mes projets
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+          Me contacter
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="glow"></div>
+
+      <div class="avatar" id="avatar">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop" alt="">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section id="about">
+
+    <h2 class="section-title">À propos</h2>
+
+    <p class="section-subtitle">
+      Passionné par le design moderne et les technologies web avancées,
+      je conçois des interfaces élégantes, rapides et centrées utilisateur.
+      Mon objectif est de créer des expériences qui marquent les esprits.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <i data-lucide="code-2"></i>
+        <h3>Développement Web</h3>
+        <p>Applications web performantes avec animations fluides et architecture moderne.</p>
+      </div>
+
+      <div class="card">
+        <i data-lucide="figma"></i>
+        <h3>UI/UX Design</h3>
+        <p>Interfaces intuitives inspirées des meilleurs standards premium du web.</p>
+      </div>
+
+      <div class="card">
+        <i data-lucide="palette"></i>
+        <h3>Branding</h3>
+        <p>Création d’identités visuelles modernes et impactantes.</p>
+      </div>
+
+      <div class="card">
+        <i data-lucide="sparkles"></i>
+        <h3>Création Digitale</h3>
+        <p>Motion design, visuels futuristes et direction artistique immersive.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Skills -->
+
+  <section id="skills">
+
+    <h2 class="section-title">Compétences</h2>
+
+    <div class="skill">
+      <div class="skill-top">
+        <span>HTML / CSS</span>
+        <span>95%</span>
+      </div>
+      <div class="progress"><span data-width="95%"></span></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-top">
+        <span>JavaScript</span>
+        <span>90%</span>
+      </div>
+      <div class="progress"><span data-width="90%"></span></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-top">
+        <span>React.js</span>
+        <span>88%</span>
+      </div>
+      <div class="progress"><span data-width="88%"></span></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-top">
+        <span>Node.js</span>
+        <span>80%</span>
+      </div>
+      <div class="progress"><span data-width="80%"></span></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-top">
+        <span>Figma</span>
+        <span>92%</span>
+      </div>
+      <div class="progress"><span data-width="92%"></span></div>
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+
+  <section id="projects">
+
+    <h2 class="section-title">Projets</h2>
+
+    <div class="filter-buttons">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">Web</button>
+      <button class="filter-btn">UI/UX</button>
+      <button class="filter-btn">Branding</button>
+    </div>
+
+    <div class="grid">
+
+      <div class="card project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+        </div>
+
+        <div class="project-content">
+          <div class="project-category">Frontend</div>
+
+          <h3>Portfolio Vision</h3>
+
+          <p>
+            Expérience web immersive avec animations premium et design futuriste.
+          </p>
+
+          <div class="project-buttons">
+            <a href="#" class="btn btn-primary">Live Demo</a>
+            <a href="#" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop">
+        </div>
+
+        <div class="project-content">
+          <div class="project-category">UI/UX</div>
+
+          <h3>Finance Dashboard</h3>
+
+          <p>
+            Dashboard analytique moderne inspiré des interfaces SaaS premium.
+          </p>
+
+          <div class="project-buttons">
+            <a href="#" class="btn btn-primary">Live Demo</a>
+            <a href="#" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card project-card">
+
+        <div class="project-image">
+          <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1200&auto=format&fit=crop">
+        </div>
+
+        <div class="project-content">
+          <div class="project-category">Branding</div>
+
+          <h3>Creative Identity</h3>
+
+          <p>
+            Branding minimaliste avec identité visuelle élégante et moderne.
+          </p>
+
+          <div class="project-buttons">
+            <a href="#" class="btn btn-primary">Live Demo</a>
+            <a href="#" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Services -->
+
+  <section id="services">
+
+    <h2 class="section-title">Services</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <i data-lucide="layout-dashboard"></i>
+        <h3>Web Design</h3>
+        <p>Design d’interfaces modernes et immersives.</p>
+      </div>
+
+      <div class="card">
+        <i data-lucide="monitor-smartphone"></i>
+        <h3>Développement Frontend</h3>
+        <p>Sites rapides, responsives et ultra fluides.</p>
+      </div>
+
+      <div class="card">
+        <i data-lucide="badge"></i>
+        <h3>Identité Visuelle</h3>
+        <p>Création de branding premium et cohérent.</p>
+      </div>
+
+      <div class="card">
+        <i data-lucide="clapperboard"></i>
+        <h3>Motion Design</h3>
+        <p>Animations avancées et storytelling visuel.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Testimonials -->
+
+  <section>
+
+    <h2 class="section-title">Témoignages</h2>
+
+    <div class="testimonial-wrapper">
+
+      <div class="testimonial">
+        <div class="testimonial-top">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+          <div>
+            <h4>Sophie Martin</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <p>
+          “Une expérience incroyable. Le design et la fluidité du site sont exceptionnels.”
+        </p>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-top">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+          <div>
+            <h4>Alex Carter</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <p>
+          “Travail premium avec une vraie attention aux détails et à l’expérience utilisateur.”
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-wrapper">
+
+      <div>
+
+        <p class="section-subtitle">
+          Discutons de votre prochain projet et créons quelque chose d’unique.
+        </p>
+
+        <div class="socials">
+
+          <a href="#" class="social">
+            <i data-lucide="linkedin"></i>
+          </a>
+
+          <a href="#" class="social">
+            <i data-lucide="github"></i>
+          </a>
+
+          <a href="#" class="social">
+            <i data-lucide="instagram"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <form class="contact-form">
+
+        <input type="text" placeholder="Votre nom">
+
+        <input type="email" placeholder="Votre email">
+
+        <textarea rows="6" placeholder="Votre message"></textarea>
+
+        <button class="btn btn-primary">
+          Envoyer le message
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+
+    <p>© 2026 Kali Portfolio. Tous droits réservés.</p>
+
+    <p>
+      Design inspiré de Awwwards • Framer • Apple
+    </p>
+
+  </footer>
+
+  <!-- Scripts -->
+
+  <script>
+
+    lucide.createIcons();
+
+    // Loader
+
+    window.addEventListener("load", () => {
+
+      setTimeout(() => {
+        document.querySelector(".loader").style.opacity = "0";
+        document.querySelector(".loader").style.pointerEvents = "none";
+
+        setTimeout(() => {
+          document.querySelector(".loader").remove();
+        }, 500);
+
+      }, 2200);
+
+    });
+
+    // Cursor
+
+    const cursor = document.querySelector(".cursor");
+
+    window.addEventListener("mousemove",(e)=>{
+
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+
+    });
+
+    // Avatar 3D Effect
+
+    const avatar = document.getElementById("avatar");
+
+    avatar.addEventListener("mousemove",(e)=>{
+
+      const rect = avatar.getBoundingClientRect();
+
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const rotateY = ((x / rect.width) - 0.5) * 20;
+      const rotateX = ((y / rect.height) - 0.5) * -20;
+
+      avatar.style.transform = `
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+      `;
+
+    });
+
+    avatar.addEventListener("mouseleave",()=>{
+
+      avatar.style.transform = `
+        rotateX(0deg)
+        rotateY(0deg)
+      `;
+
+    });
+
+    // GSAP Animations
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".hero-content > *",{
+      y:50,
+      opacity:0,
+      duration:1,
+      stagger:.15,
+      ease:"power3.out"
+    });
+
+    gsap.from(".avatar",{
+      opacity:0,
+      scale:.8,
+      duration:1.2,
+      ease:"power3.out"
+    });
+
+    gsap.utils.toArray(".card, .testimonial").forEach((el)=>{
+
+      gsap.from(el,{
+        scrollTrigger:{
+          trigger:el,
+          start:"top 85%"
+        },
+        y:50,
+        opacity:0,
+        duration:1,
+        ease:"power3.out"
+      });
+
+    });
+
+    // Progress Bars
+
+    gsap.utils.toArray(".progress span").forEach((bar)=>{
+
+      gsap.to(bar,{
+        scrollTrigger:{
+          trigger:bar,
+          start:"top 90%"
+        },
+        width:bar.dataset.width,
+        duration:1.5,
+        ease:"power3.out"
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
